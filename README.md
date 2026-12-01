@@ -41,15 +41,15 @@
 
 | | |
 |---|---|
-| 🎙️ **Lossless capture** | A PCM1808 ADC samples the turntable at 48 kHz / 24-bit. No compressor, limiter, gate or resampler on the device — what's on the record is what's sent. |
-| 📡 **Wi-Fi streaming** | Audio travels over a small custom UDP protocol in 5 ms packets with an adaptive jitter buffer, packet-loss concealment and clock-drift correction on the receiver. Optional native 24-bit transport. |
-| 🔊 **Play it anywhere** | The desktop app plays on the Mac's speakers, any AirPlay output chosen in macOS, or a Google Cast speaker on your network. |
-| 🎵 **Knows what's playing** | Automatic song recognition (Shazam), album artwork, track duration and a progress clock that follows the needle — including when you move it. |
-| 📝 **Live lyrics** | Time-synced lyrics that scroll with the record, with optional explicit-word censoring (word-timed when the lyrics allow it, clearly labelled as estimated when they don't). |
-| 🎛️ **Hardware controls** | OLED display and rotary knob on the box: start/stop, input meters, audio modes, speaker selection, screensavers, network and pairing. |
-| 🔐 **Pairing** | Optional secure pairing between box and Mac (code shown on the OLED, confirmed with the knob) with authenticated control and HTTP API. |
-| 🏠 **Home Assistant** | Ready-made package for status sensors and stream controls. |
-| 🎧 **Spotify Sync (optional)** | Nudges your Spotify activity to the recognised track — VYNL never replaces the vinyl audio with Spotify audio. |
+| **Lossless capture** | A PCM1808 ADC samples the turntable at 48 kHz / 24-bit. No compressor, limiter, gate or resampler on the device — what's on the record is what's sent. |
+| **Wi-Fi streaming** | Audio travels over a small custom UDP protocol in 5 ms packets with an adaptive jitter buffer, packet-loss concealment and clock-drift correction on the receiver. Optional native 24-bit transport. |
+| **Play it anywhere** | The desktop app plays on the Mac's speakers, any AirPlay output chosen in macOS, or a Google Cast speaker on your network. |
+| **Knows what's playing** | Automatic song recognition (Shazam), album artwork, track duration and a progress clock that follows the needle — including when you move it. |
+| **Live lyrics** | Time-synced lyrics that scroll with the record, with optional explicit-word censoring (word-timed when the lyrics allow it, clearly labelled as estimated when they don't). |
+| **Hardware controls** | OLED display and rotary knob on the box: start/stop, input meters, audio modes, speaker selection, screensavers, network and pairing. |
+| **Pairing** | Optional secure pairing between box and Mac (code shown on the OLED, confirmed with the knob) with authenticated control and HTTP API. |
+| **Home Assistant** | Ready-made package for status sensors and stream controls. |
+| **Spotify Sync (optional)** | Nudges your Spotify activity to the recognised track — VYNL never replaces the vinyl audio with Spotify audio. |
 
 ## How it works
 
