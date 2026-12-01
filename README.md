@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/app-now-playing.png" width="860" alt="VYNL desktop app, Now Playing view">
+  <img src="docs/images/app-playing.png" width="860" alt="VYNL desktop app playing a record">
 </p>
 
 ---
@@ -84,6 +84,22 @@ The VYNL app (macOS and Windows) is the receiver: it plays the stream, shows wha
 | Now Playing | Menu |
 |---|---|
 | Artwork, title and artist from recognition, a needle-following progress clock and one Play/Pause control that confirms the device's stream state. The status line shows the live connection state (discovering, connected, buffering, streaming, reconnecting…). | <img src="docs/images/app-menu-closeup.png" width="260" alt="Menu close-up"> |
+
+### Lyrics
+
+Time-synced lyrics scroll with the record: the current line is large and bright, nearby lines fade out, and the background takes its colours from the album art. Scroll freely and press **F** to jump back to the live line. With **Censor Explicit Words** on, flagged words are masked on screen and muted in the audio, and the header says whether the timing is word-exact or estimated.
+
+<p align="center">
+  <img src="docs/images/app-lyrics.png" width="860" alt="Synced lyrics view">
+</p>
+
+<sub>Screenshots use the app's built-in demo track (`--demo`): an original song, lyrics and cover made for VYNL.</sub>
+
+When nothing is playing yet, the app waits for the stream:
+
+<p align="center">
+  <img src="docs/images/app-now-playing.png" width="640" alt="Waiting for music">
+</p>
 
 ### Speakers
 

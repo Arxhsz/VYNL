@@ -149,9 +149,9 @@ class NowPlayingTests(unittest.TestCase):
 
         kind, match = gui.messages.get_nowait()
         self.assertEqual(kind, "demo-match")
-        self.assertEqual(match["artwork"], "asset:demo-static-cover.jpg")
+        self.assertEqual(match["artwork"], "asset:demo-cover.jpg")
         self.assertTrue(match["lyrics_data"]["timed"])
-        self.assertTrue(os.path.isfile(bundled_asset("demo-static-cover.jpg")))
+        self.assertTrue(os.path.isfile(bundled_asset("demo-cover.jpg")))
 
     def test_high_resolution_icons8_assets_and_attribution_are_packaged(self):
         from PIL import Image

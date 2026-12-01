@@ -57,7 +57,7 @@ def main():
     parser.add_argument("--broadcast", default="255.255.255.255")
     parser.add_argument("--port", type=int, default=5004)
     parser.add_argument("--demo", action="store_true",
-                        help="show the Steve Lacy synchronized-lyrics demo")
+                        help="show the built-in synchronized-lyrics demo (original track)")
     args = parser.parse_args()
     from vynl.log_config import configure_logging
     configure_logging()

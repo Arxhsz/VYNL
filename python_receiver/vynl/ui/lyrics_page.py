@@ -124,16 +124,16 @@ class LyricsPageMixin:
     def start_lyrics_demo(self):
         """Load the packaged fixture without depending on network services."""
         try:
-            with open(bundled_asset("demo-static-lyrics.json"),
+            with open(bundled_asset("demo-lyrics.json"),
                       encoding="utf-8") as handle:
                 lyrics = json.load(handle)
             self.messages.put(("demo-match", {
-                "title": "Static",
-                "artist": "Steve Lacy",
-                "artwork": "asset:demo-static-cover.jpg",
-                "duration": 156.538,
+                "title": "Late Night Spin",
+                "artist": "The Grooves",
+                "artwork": "asset:demo-cover.jpg",
+                "duration": 156.0,
                 # The first masked line arrives within a few seconds.
-                "position": 29.5,
+                "position": 36.0,
                 "lyrics": [],
                 "lyrics_data": lyrics,
             }))
