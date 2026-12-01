@@ -1,0 +1,84 @@
+# Copy this file to Home Assistant's config/packages/vynl.yaml and ensure
+# `homeassistant: packages: !include_dir_named packages` is enabled.
+# Replace vynl.local with the DHCP address if mDNS is unavailable on your LAN.
+#
+# REQUIRED: secrets.yaml must define `vynl_authorization`, in every mode.
+# Home Assistant has no optional secrets: if the key is missing, the whole
+# configuration fails to load (not just this package).
+#
+# Paired device (VYNL v0.14 pairing): control commands need the bearer token.
+# In the VYNL Mac app use "Copy Home Assistant token" and add to secrets.yaml:
+#   vynl_authorization: "Bearer <64-hex token from the VYNL Mac app>"
+# Open mode (no pairing): the device ignores the header, but the secret must
+# still exist. Any placeholder value works, e.g.:
+#   vynl_authorization: "Bearer open-mode"
+# (Or delete every `headers:` block below if you never pair.)
+# GET /api/status stays open, so the sensors need no secret.
+# Forgetting the Mac's pairing revokes its token; paste the new one after re-pairing.
+rest:
+  - resource: http://vynl.local/api/status
+    scan_interval: 5
+    timeout: 2
+    sensor:
+      - name: VYNL State
+        unique_id: vynl_state
+        value_template: >-
+          {{ value_json.state if value_json.state is defined else
+             ('streaming' if value_json.streaming else
+              'receiver_ready' if value_json.receiver else
+              'idle' if value_json.wifi else 'offline') }}
+        json_attributes: [version, ip, mode, gain_q15, gain_db, fps, left_peak, right_peak,
+                          capture_drops, network_drops, i2s_errors, uptime_s, format, paired]
+      - name: VYNL WiFi Signal
+        unique_id: vynl_wifi_signal
+        value_template: "{{ value_json.rssi }}"
+        unit_of_measurement: dBm
+        device_class: signal_strength
+    binary_sensor:
+      - name: VYNL Streaming
+        unique_id: vynl_streaming
+        value_template: "{{ value_json.streaming }}"
+      - name: VYNL Receiver
+        unique_id: vynl_receiver
+        value_template: "{{ value_json.receiver }}"
+      - name: VYNL Audio Capture
+        unique_id: vynl_audio_capture
+        value_template: "{{ value_json.i2s }}"
+
+rest_command:
+  vynl_start_stream:
+    url: http://vynl.local/api/stream/start
+    method: post
+    timeout: 3
+    headers:
+      Authorization: !secret vynl_authorization
+  vynl_stop_stream:
+    url: http://vynl.local/api/stream/stop
+    method: post
+    timeout: 3
+    headers:
+      Authorization: !secret vynl_authorization
+  vynl_normal_mode:
+    url: http://vynl.local/api/mode/normal
+    method: post
+    timeout: 3
+    headers:
+      Authorization: !secret vynl_authorization
+  vynl_raw_mode:
+    url: http://vynl.local/api/mode/raw
+    method: post
+    timeout: 3
+    headers:
+      Authorization: !secret vynl_authorization
+
+script:
+  vynl_start:
+    alias: VYNL - Start stream
+    icon: mdi:record-player
+    sequence:
+      - action: rest_command.vynl_start_stream
+  vynl_stop:
+    alias: VYNL - Stop stream
+    icon: mdi:stop
+    sequence:
+      - action: rest_command.vynl_stop_stream

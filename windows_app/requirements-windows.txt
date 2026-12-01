@@ -1,0 +1,4 @@
+# Windows run-from-source / build requirements. Runtime deps are shared with
+# the macOS receiver (darwin-only pyobjc is excluded by its environment marker).
+-r ../python_receiver/requirements-now-playing.txt
+pyinstaller==6.22.3

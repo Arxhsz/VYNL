@@ -1,0 +1,29 @@
+#!/bin/zsh
+# VYNL development launcher (runs the receiver from this source checkout).
+#
+# This is NOT the distributable. The shippable app is dist/VYNL.app, built by
+# macos_app/build_macos.sh from VYNL.spec; it bundles its own Python and
+# needs no source tree. This script only resolves paths relative to itself.
+#
+# Python: $VYNL_PYTHON if set, else python_receiver/.venv-now-playing, else python3.
+# Logs:   ~/Library/Logs/VYNL/vynl-dev.log (override with $VYNL_LOG_DIR).
+
+SCRIPT_DIR="${0:A:h}"
+PROJECT_ROOT="${SCRIPT_DIR:h}"
+RECEIVER_DIR="$PROJECT_ROOT/python_receiver"
+APP="$RECEIVER_DIR/vynl_now_playing.py"
+
+PYTHON="${VYNL_PYTHON:-$RECEIVER_DIR/.venv-now-playing/bin/python}"
+if [[ ! -x "$PYTHON" ]] && ! command -v "$PYTHON" >/dev/null 2>&1; then
+    PYTHON="python3"
+fi
+
+if [[ ! -f "$APP" ]]; then
+    print -u2 "VYNL: cannot find $APP"
+    exit 1
+fi
+
+LOG_DIR="${VYNL_LOG_DIR:-$HOME/Library/Logs/VYNL}"
+mkdir -p "$LOG_DIR"
+cd "$RECEIVER_DIR" || exit 1
+exec "$PYTHON" "$APP" "$@" >>"$LOG_DIR/vynl-dev.log" 2>&1

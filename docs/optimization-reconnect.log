@@ -1,0 +1,70 @@
+AUDIO fps=47995.3 frames=55920 peak=24801/25637 rms=7612/7981 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5308us stack=3616 raw=fffadf/fffbf1 pcm=-1313/-1039
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-67
+AUDIO fps=47999.7 frames=105120 peak=23903/24374 rms=7979/8233 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5308us stack=3616 raw=0010d0/00148a pcm=4304/5258
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-67
+AUDIO fps=48000.2 frames=153120 peak=17371/17482 rms=5548/5719 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5308us stack=3616 raw=fffade/fff6fc pcm=-1314/-2308
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-68
+AUDIO fps=48000.0 frames=199920 peak=15916/16249 rms=5649/5781 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5308us stack=3616 raw=ffd5bf/ffd391 pcm=-10817/-11375
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-67
+AUDIO fps=47999.9 frames=249120 peak=16586/16670 rms=5481/5629 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5308us stack=3616 raw=000df1/000e6d pcm=3569/3693
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-67
+AUDIO fps=48000.2 frames=297120 peak=14328/15055 rms=5589/5753 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5308us stack=3616 raw=ffd3c1/ffd549 pcm=-11327/-10935
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-67
+AUDIO fps=47999.7 frames=344160 peak=18198/18402 rms=5832/5952 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5308us stack=3616 raw=000915/000817 pcm=2325/2071
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-67
+AUDIO fps=48000.1 frames=393360 peak=14701/15070 rms=5485/5644 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5308us stack=3616 raw=000595/000739 pcm=1429/1849
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-67
+AUDIO fps=47999.9 frames=441360 peak=16136/16110 rms=5418/5585 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5308us stack=3616 raw=ffea42/ffe693 pcm=-5566/-6509
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-66
+AUDIO fps=48000.2 frames=489360 peak=18303/18555 rms=5889/6006 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5308us stack=3616 raw=ffec21/ffec80 pcm=-5087/-4992
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-66
+AUDIO fps=48000.0 frames=537360 peak=17002/17495 rms=5466/5623 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5308us stack=3616 raw=001331/0014fd pcm=4913/5373
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-66
+AUDIO fps=47999.9 frames=585360 peak=16890/17079 rms=5576/5712 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5308us stack=3584 raw=000142/00041d pcm=322/1053
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-66
+AUDIO fps=47999.9 frames=632160 peak=15643/16405 rms=5434/5599 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5348us stack=3584 raw=ffd718/ffd68a pcm=-10472/-10614
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-66
+AUDIO fps=48000.0 frames=681600 peak=17933/17727 rms=5689/5821 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5348us stack=3584 raw=ffe5e7/ffe44b pcm=-6681/-7093
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-66
+AUDIO fps=48000.3 frames=729600 peak=16055/16625 rms=5502/5656 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5348us stack=3584 raw=ffe69c/ffe65e pcm=-6500/-6562
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-66
+AUDIO fps=47999.7 frames=776160 peak=18563/18883 rms=5672/5815 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5348us stack=3584 raw=ffe3fd/ffdf0b pcm=-7171/-8437
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-67
+AUDIO fps=48000.3 frames=825600 peak=16735/17084 rms=5456/5617 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5348us stack=3584 raw=0010c2/000e9c pcm=4290/3740
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-67
+AUDIO fps=47999.8 frames=873600 peak=17500/17315 rms=5458/5613 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5348us stack=3584 raw=fff16e/ffed2c pcm=-3730/-4820
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-66
+AUDIO fps=48000.0 frames=920400 peak=16948/16967 rms=5582/5731 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5348us stack=3584 raw=00022d/000317 pcm=557/791
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-66
+AUDIO fps=48000.0 frames=969600 peak=17313/16988 rms=5697/5839 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5348us stack=3584 raw=001736/001526 pcm=5942/5414
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-67
+AUDIO fps=48000.2 frames=1017600 peak=16811/17353 rms=5614/5750 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5348us stack=3584 raw=fffa6e/fff8ed pcm=-1426/-1811
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-67
+AUDIO fps=48000.0 frames=1064400 peak=14302/14533 rms=5631/5795 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5348us stack=3584 raw=ffcc15/ffcc1a pcm=-13291/-13286
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-67
+AUDIO fps=47999.7 frames=1113600 peak=17548/17690 rms=5496/5646 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5348us stack=3584 raw=0009e1/000b77 pcm=2529/2935
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-66
+AUDIO fps=48000.0 frames=1161600 peak=15434/15775 rms=5515/5668 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5348us stack=3584 raw=ffc8c3/ffc784 pcm=-14141/-14460
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-67
+AUDIO fps=48000.0 frames=1208400 peak=16272/16422 rms=5529/5677 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5429us stack=3584 raw=ffd677/ffd6b5 pcm=-10633/-10571
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-67
+AUDIO fps=48000.3 frames=1257840 peak=17449/17658 rms=5778/5901 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5429us stack=3584 raw=fffe27/fffe6d pcm=-473/-403
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-67
+AUDIO fps=48000.0 frames=1305840 peak=17180/17175 rms=5602/5744 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5429us stack=3584 raw=fff4e7/fff443 pcm=-2841/-3005
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-68
+AUDIO fps=47999.9 frames=1352400 peak=17989/18178 rms=5749/5885 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5429us stack=3584 raw=ffeec8/ffec06 pcm=-4408/-5114
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-68
+AUDIO fps=47999.8 frames=1401840 peak=17759/17517 rms=5663/5801 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5429us stack=3584 raw=00102b/0012ad pcm=4139/4781
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-68
+AUDIO fps=48000.0 frames=1449840 peak=16579/17020 rms=5522/5674 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5429us stack=3584 raw=fffd83/fffce3 pcm=-637/-797
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-68
+AUDIO fps=48000.0 frames=1496640 peak=16854/16832 rms=5694/5853 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5429us stack=3584 raw=ffd5aa/ffd451 pcm=-10838/-11183
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-68
+AUDIO fps=48000.2 frames=1545840 peak=16365/16474 rms=5486/5640 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5429us stack=3584 raw=000cea/000acc pcm=3306/2764
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-67
+AUDIO fps=47999.7 frames=1593840 peak=14822/15208 rms=5473/5627 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5429us stack=3584 raw=ffd386/ffd150 pcm=-11386/-11952
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-67
+AUDIO fps=48000.0 frames=1640640 peak=16318/16147 rms=5659/5799 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5429us stack=3584 raw=ffe043/ffdfb4 pcm=-8125/-8268
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-68
+AUDIO fps=48000.0 frames=1689840 peak=14718/15246 rms=5404/5572 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5441us stack=3584 raw=002951/002bbf pcm=10577/11199
+NET RECEIVER FOUND mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=1 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.253 errno=0 RSSI=-68

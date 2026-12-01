@@ -1,0 +1,58 @@
+AUDIO fps=48000.1 frames=9088560 peak=37576/38011 rms=20026/20050 q=0/12 drop=0 ovf=0 err=0 raw=00632d/006194 pcm=25389/24980
+NET RECEIVER FOUND pps=0.0 sent=6727 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-66
+AUDIO fps=48000.0 frames=9138000 peak=42746/42786 rms=22344/22381 q=0/12 drop=0 ovf=0 err=0 raw=ff8d2c/ff8fdd pcm=-29396/-28707
+NET RECEIVER FOUND pps=0.0 sent=6727 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-66
+AUDIO fps=48000.9 frames=9184560 peak=41364/41708 rms=18178/18206 q=0/12 drop=0 ovf=0 err=0 raw=007d6e/007c86 pcm=32110/31878
+NET RECEIVER FOUND pps=0.0 sent=6727 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-66
+AUDIO fps=47997.6 frames=9234000 peak=44429/44176 rms=19398/19453 q=0/12 drop=0 ovf=0 err=0 raw=ffdba8/ffda22 pcm=-9304/-9694
+NET STREAMING pps=199.0 sent=6926 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-67
+AUDIO fps=47999.7 frames=9280800 peak=39995/40253 rms=18633/18675 q=0/12 drop=0 ovf=0 err=0 raw=fff48d/fff4c9 pcm=-2931/-2871
+NET STREAMING pps=193.5 sent=7121 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-66
+AUDIO fps=48000.6 frames=9330480 peak=39135/39184 rms=17571/17593 q=0/12 drop=0 ovf=0 err=0 raw=004794/0044fb pcm=18324/17659
+NET STREAMING pps=207.0 sent=7328 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-67
+AUDIO fps=48000.8 frames=9376800 peak=39513/39570 rms=18350/18386 q=0/12 drop=0 ovf=0 err=0 raw=ffdc68/ffdc0c pcm=-9112/-9204
+NET STREAMING pps=193.0 sent=7521 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-67
+AUDIO fps=47999.5 frames=9426480 peak=38406/38622 rms=18410/18443 q=0/12 drop=0 ovf=0 err=0 raw=002630/0024b7 pcm=9776/9399
+NET STREAMING pps=207.0 sent=7728 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-66
+AUDIO fps=48000.7 frames=9472800 peak=34415/34514 rms=16653/16698 q=0/12 drop=0 ovf=0 err=0 raw=ffacad/ffa8a9 pcm=-21331/-22359
+NET STREAMING pps=192.6 sent=7921 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-66
+AUDIO fps=47999.3 frames=9522480 peak=41512/41653 rms=19054/19090 q=0/12 drop=0 ovf=0 err=0 raw=006345/00626d pcm=25413/25197
+NET STREAMING pps=207.0 sent=8128 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-66
+AUDIO fps=48000.5 frames=9568800 peak=34978/35090 rms=18911/18946 q=0/12 drop=0 ovf=0 err=0 raw=ffb3e7/ffb1fb pcm=-19481/-19973
+NET STREAMING pps=192.4 sent=8321 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-66
+AUDIO fps=48000.2 frames=9618720 peak=34044/33752 rms=15230/15279 q=0/12 drop=0 ovf=0 err=0 raw=000d85/000e9a pcm=3461/3738
+NET STREAMING pps=208.0 sent=8529 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-66
+AUDIO fps=47999.4 frames=9665040 peak=34385/34320 rms=15548/15575 q=0/12 drop=0 ovf=0 err=0 raw=00039d/000443 pcm=925/1091
+NET STREAMING pps=193.0 sent=8722 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-66
+AUDIO fps=48000.4 frames=9714720 peak=37076/37116 rms=15253/15286 q=0/12 drop=0 ovf=0 err=0 raw=ffc21e/ffc319 pcm=-15842/-15591
+NET STREAMING pps=207.0 sent=8929 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-66
+AUDIO fps=47999.0 frames=9761040 peak=37682/37646 rms=16357/16393 q=0/12 drop=0 ovf=0 err=0 raw=00138e/001594 pcm=5006/5524
+NET STREAMING pps=193.0 sent=9122 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-67
+AUDIO fps=48000.2 frames=9810720 peak=34403/34315 rms=12291/12298 q=0/12 drop=0 ovf=0 err=0 raw=fff2b9/fff457 pcm=-3399/-2985
+NET STREAMING pps=207.0 sent=9329 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-66
+AUDIO fps=48001.1 frames=9857040 peak=28261/28450 rms=12830/12848 q=0/12 drop=0 ovf=0 err=0 raw=003c5a/003c37 pcm=15450/15415
+NET STREAMING pps=192.6 sent=9522 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-66
+AUDIO fps=47999.7 frames=9906720 peak=35572/35563 rms=13552/13571 q=0/12 drop=0 ovf=0 err=0 raw=ffc33a/ffc1e2 pcm=-15558/-15902
+NET STREAMING pps=207.0 sent=9729 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-66
+AUDIO fps=48000.0 frames=9953040 peak=32700/32838 rms=13776/13810 q=0/12 drop=0 ovf=0 err=0 raw=005a87/005cda pcm=23175/23770
+NET STREAMING pps=192.4 sent=9922 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-67
+AUDIO fps=47999.2 frames=10002960 peak=34135/34243 rms=13722/13751 q=0/12 drop=0 ovf=0 err=0 raw=ffd056/ffccfc pcm=-12202/-13060
+NET STREAMING pps=208.0 sent=10130 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-67
+AUDIO fps=48001.1 frames=10049280 peak=29594/29801 rms=10926/10944 q=0/12 drop=0 ovf=0 err=0 raw=ffc215/ffbf02 pcm=-15851/-16638
+NET STREAMING pps=193.0 sent=10323 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-66
+AUDIO fps=47999.1 frames=10098960 peak=31062/31266 rms=12195/12208 q=0/12 drop=0 ovf=0 err=0 raw=003039/002f7c pcm=12345/12156
+NET STREAMING pps=207.0 sent=10530 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-67
+AUDIO fps=48000.1 frames=10145280 peak=29182/29557 rms=11962/11985 q=0/12 drop=0 ovf=0 err=0 raw=0016e4/0016f0 pcm=5860/5872
+NET STREAMING pps=193.0 sent=10723 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-67
+AUDIO fps=48000.5 frames=10194960 peak=33283/33393 rms=13236/13257 q=0/12 drop=0 ovf=0 err=0 raw=00116d/00103a pcm=4461/4154
+NET STREAMING pps=207.0 sent=10930 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-67
+AUDIO fps=47998.9 frames=10241280 peak=32339/32651 rms=15329/15360 q=0/12 drop=0 ovf=0 err=0 raw=ffaa11/ffab1f pcm=-21999/-21729
+NET STREAMING pps=192.4 sent=11123 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-67
+AUDIO fps=48001.4 frames=10290960 peak=38972/39528 rms=14794/14825 q=0/12 drop=0 ovf=0 err=0 raw=004fdd/004d1e pcm=20445/19742
+NET STREAMING pps=207.0 sent=11330 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-67
+AUDIO fps=47999.7 frames=10337280 peak=32024/32110 rms=15698/15750 q=0/12 drop=0 ovf=0 err=0 raw=ffa9a1/ffa8e7 pcm=-22111/-22297
+NET STREAMING pps=192.6 sent=11523 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-66
+AUDIO fps=47999.3 frames=10387200 peak=42613/42756 rms=16470/16512 q=0/12 drop=0 ovf=0 err=0 raw=fff211/fff13a pcm=-3567/-3782
+NET IDLE pps=182.0 sent=11705 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-66
+AUDIO fps=47998.8 frames=10435200 peak=33069/32849 rms=16214/16247 q=0/12 drop=0 ovf=0 err=0 raw=ffa043/ff9ece pcm=-24509/-24882
+NET IDLE pps=0.0 sent=11705 drop=0 receiver=192.0.2.252 WiFi=OK IP=192.0.2.249 errno=0 RSSI=-67

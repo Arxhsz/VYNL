@@ -1,0 +1,24 @@
+Output: MacBook Air Speakers; host latency 26.2 ms
+VYNL receiver | Listening on UDP 5004 | 48 kHz / stereo / S16LE
+Select Stream > Start Stream on VYNL. Ctrl-C stops receiver.
+Packets=0 Lost=0 Late=0 Reordered=0 Duplicate=0 Jitter=0ms Audio=waiting Resync=0 Underflow=0 CallbackMiss=0 OutputStatus=0 Invalid=0 HelloErrors=0 RecordDrops=0
+Device: 192.0.2.249 — receiver found
+Packets=0 Lost=0 Late=0 Reordered=0 Duplicate=0 Jitter=0ms Audio=waiting Resync=0 Underflow=0 CallbackMiss=0 OutputStatus=0 Invalid=0 HelloErrors=0 RecordDrops=0
+Packets=0 Lost=0 Late=0 Reordered=0 Duplicate=0 Jitter=0ms Audio=waiting Resync=0 Underflow=0 CallbackMiss=0 OutputStatus=0 Invalid=0 HelloErrors=0 RecordDrops=0
+Packets=7 Lost=0 Late=0 Reordered=0 Duplicate=0 Jitter=35ms Audio=waiting Resync=0 Underflow=0 CallbackMiss=0 OutputStatus=0 Invalid=0 HelloErrors=0 RecordDrops=0
+Packets=207 Lost=3 Late=0 Reordered=0 Duplicate=0 Jitter=145ms Audio=playing Resync=2 Underflow=1 CallbackMiss=0 OutputStatus=0 Invalid=0 HelloErrors=0 RecordDrops=0
+Packets=399 Lost=3 Late=0 Reordered=0 Duplicate=0 Jitter=85ms Audio=playing Resync=3 Underflow=1 CallbackMiss=0 OutputStatus=0 Invalid=0 HelloErrors=0 RecordDrops=0
+Packets=566 Lost=43 Late=0 Reordered=0 Duplicate=0 Jitter=115ms Audio=playing Resync=3 Underflow=1 CallbackMiss=0 OutputStatus=0 Invalid=0 HelloErrors=0 RecordDrops=0
+Packets=736 Lost=76 Late=0 Reordered=0 Duplicate=0 Jitter=125ms Audio=playing Resync=3 Underflow=1 CallbackMiss=0 OutputStatus=0 Invalid=0 HelloErrors=0 RecordDrops=0
+Packets=938 Lost=76 Late=0 Reordered=0 Duplicate=0 Jitter=125ms Audio=playing Resync=3 Underflow=1 CallbackMiss=0 OutputStatus=0 Invalid=0 HelloErrors=0 RecordDrops=0
+Packets=1139 Lost=76 Late=0 Reordered=0 Duplicate=0 Jitter=130ms Audio=playing Resync=3 Underflow=1 CallbackMiss=0 OutputStatus=0 Invalid=0 HelloErrors=0 RecordDrops=0
+Packets=1339 Lost=76 Late=0 Reordered=0 Duplicate=0 Jitter=125ms Audio=playing Resync=3 Underflow=1 CallbackMiss=0 OutputStatus=0 Invalid=0 HelloErrors=0 RecordDrops=0
+Packets=1528 Lost=76 Late=0 Reordered=0 Duplicate=0 Jitter=45ms Audio=playing Resync=3 Underflow=1 CallbackMiss=0 OutputStatus=0 Invalid=0 HelloErrors=0 RecordDrops=0
+Packets=1716 Lost=77 Late=0 Reordered=0 Duplicate=0 Jitter=0ms Audio=waiting Resync=3 Underflow=2 CallbackMiss=0 OutputStatus=0 Invalid=0 HelloErrors=0 RecordDrops=0
+Packets=1920 Lost=79 Late=0 Reordered=0 Duplicate=0 Jitter=0ms Audio=waiting Resync=7 Underflow=4 CallbackMiss=0 OutputStatus=0 Invalid=0 HelloErrors=0 RecordDrops=0
+Packets=2131 Lost=80 Late=0 Reordered=0 Duplicate=0 Jitter=0ms Audio=playing Resync=11 Underflow=5 CallbackMiss=0 OutputStatus=0 Invalid=0 HelloErrors=0 RecordDrops=0
+Packets=2341 Lost=82 Late=0 Reordered=0 Duplicate=0 Jitter=45ms Audio=playing Resync=13 Underflow=7 CallbackMiss=0 OutputStatus=0 Invalid=0 HelloErrors=0 RecordDrops=0
+Packets=2551 Lost=84 Late=0 Reordered=0 Duplicate=0 Jitter=75ms Audio=playing Resync=15 Underflow=9 CallbackMiss=0 OutputStatus=0 Invalid=0 HelloErrors=0 RecordDrops=0
+Packets=2760 Lost=86 Late=0 Reordered=0 Duplicate=0 Jitter=110ms Audio=playing Resync=17 Underflow=11 CallbackMiss=0 OutputStatus=0 Invalid=0 HelloErrors=0 RecordDrops=0
+Packets=2961 Lost=86 Late=0 Reordered=0 Duplicate=0 Jitter=115ms Audio=playing Resync=17 Underflow=11 CallbackMiss=0 OutputStatus=0 Invalid=0 HelloErrors=0 RecordDrops=0
+Packets=3161 Lost=86 Late=0 Reordered=0 Duplicate=0 Jitter=110ms Audio=playing Resync=17 Underflow=11 CallbackMiss=0 OutputStatus=0 Invalid=0 HelloErrors=0 RecordDrops=0

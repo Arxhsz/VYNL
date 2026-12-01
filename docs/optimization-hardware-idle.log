@@ -1,0 +1,18 @@
+WiFi=OFF IP=0.0.0.0
+PCM1808 master RX: 48000 Hz stereo 24 valid / 32 slot / WS32 Philips; MCLK=256fs
+GPIO BCLK=18 WS=17 DIN=19 MCLK=20; D6 unused; DMA=6 bytes/frame LE24
+UDP 5004; commands: s=start x=stop n=normal w=raw z=zero g=gain r=dump i=input
+AUDIO fps=0.0 frames=0 peak=0/0 rms=0/0 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=0us stack=0 raw=000000/000000 pcm=0/0
+NET IDLE mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=0 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=0.0.0.0 WiFi=OFF IP=0.0.0.0 errno=0 RSSI=0
+AUDIO fps=47995.2 frames=49440 peak=23659/24471 rms=7377/7741 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5332us stack=3616 raw=ffc822/ffc339 pcm=-14302/-15559
+NET IDLE mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=0 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=0.0.0.0 WiFi=OFF IP=0.0.0.0 errno=0 RSSI=0
+AUDIO fps=48000.0 frames=97440 peak=23930/24700 rms=7853/8106 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5332us stack=3616 raw=001368/0012d5 pcm=4968/4821
+NET IDLE mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=0 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=0.0.0.0 WiFi=OFF IP=0.0.0.0 errno=0 RSSI=0
+AUDIO fps=48000.0 frames=144240 peak=16986/17041 rms=5531/5690 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5332us stack=3616 raw=ffeeed/fff169 pcm=-4371/-3735
+NET IDLE mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=0 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=0.0.0.0 WiFi=OFF IP=0.0.0.0 errno=0 RSSI=0
+AUDIO fps=47999.6 frames=193440 peak=15534/15681 rms=5638/5784 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5332us stack=3616 raw=ffeb10/ffe85b pcm=-5360/-6053
+NET IDLE mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=0 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=0.0.0.0 WiFi=OFF IP=0.0.0.0 errno=0 RSSI=0
+AUDIO fps=48000.1 frames=241440 peak=17033/17189 rms=5640/5763 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5332us stack=3616 raw=fffe15/ffff5b pcm=-491/-165
+NET IDLE mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=0 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=0.0.0.0 WiFi=OFF IP=0.0.0.0 errno=0 RSSI=0
+AUDIO fps=48000.0 frames=288240 peak=14506/14871 rms=5585/5742 q=0/12 drop=0 ovf=0 timeout=0 err=0 blockMax=5332us stack=3616 raw=000189/0001df pcm=393/479
+NET IDLE mode=NORMAL gainQ15=32768 pps=0.0 sent=0 drop=0 sendFail=0 stale=0 backpressure=0 qHi=0 processMax=0us sendMax=0us stack=0 outPeak=0 digitalClip=0 adcNearFS=0 receiver=0.0.0.0 WiFi=OFF IP=0.0.0.0 errno=0 RSSI=0

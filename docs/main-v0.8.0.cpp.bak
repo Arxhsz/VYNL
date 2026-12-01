@@ -1,0 +1,2361 @@
+#include <Arduino.h>
+#include <WiFi.h>
+#include <Wire.h>
+
+#include <Adafruit_GFX.h>
+#include <Adafruit_SSD1306.h>
+#include <WiFiManager.h>
+
+#include <driver/i2s_std.h>
+#include <esp_err.h>
+
+// ============================================================
+// VYNL
+// XIAO ESP32-C6 + PCM1808
+//
+// Full firmware + PCM1808 live diagnostics
+//
+// PCM1808:
+// BCK -> D10 / GPIO18
+// LRC -> D7  / GPIO17
+// OUT -> D8  / GPIO19
+// SCK -> D9  / GPIO20
+//
+// FMY -> GND
+// MD0 -> GND
+// MD1 -> GND
+//
+// Target:
+// 48 kHz
+// 24-bit PCM
+// 32-bit I2S slots
+// Stereo
+// 256fs MCLK = 12.288 MHz
+// ============================================================
+
+
+// ============================================================
+// VERSION
+// ============================================================
+
+#define VYNL_VERSION "0.8.0"
+
+
+// ============================================================
+// OLED
+// ============================================================
+
+#define SCREEN_WIDTH 128
+#define SCREEN_HEIGHT 64
+
+#define OLED_RESET -1
+#define OLED_ADDRESS 0x3C
+
+Adafruit_SSD1306 display(
+    SCREEN_WIDTH,
+    SCREEN_HEIGHT,
+    &Wire,
+    OLED_RESET
+);
+
+
+// ============================================================
+// XIAO PINS
+// ============================================================
+
+// Encoder
+
+#define ENC_CLK_PIN D0
+#define ENC_DT_PIN  D1
+#define ENC_SW_PIN  D2
+
+// Buzzer
+
+#define BUZZER_PIN D3
+
+// OLED
+
+#define OLED_SDA_PIN D4
+#define OLED_SCL_PIN D5
+
+// D6 intentionally unused now.
+
+// PCM1808
+
+#define ADC_LRC_PIN GPIO_NUM_17   // D7
+#define ADC_OUT_PIN GPIO_NUM_19   // D8
+#define ADC_SCK_PIN GPIO_NUM_20   // D9
+#define ADC_BCK_PIN GPIO_NUM_18   // D10
+
+
+// ============================================================
+// AUDIO
+// ============================================================
+
+#define SAMPLE_RATE 48000
+
+i2s_chan_handle_t i2sRx = nullptr;
+
+bool i2sRunning = false;
+uint32_t i2sErrors = 0;
+
+uint64_t totalFrames = 0;
+uint64_t nonZeroFrames = 0;
+
+int32_t latestLeft = 0;
+int32_t latestRight = 0;
+
+uint32_t latestRawLeft = 0;
+uint32_t latestRawRight = 0;
+
+uint32_t leftLevel = 0;
+uint32_t rightLevel = 0;
+
+bool audioActive = false;
+
+unsigned long lastAudioTime = 0;
+
+
+// ============================================================
+// WIFI
+// ============================================================
+
+WiFiManager wifiManager;
+
+bool wifiConnected = false;
+
+
+// ============================================================
+// UI
+// ============================================================
+
+enum Screen
+{
+    SCREEN_HOME,
+
+    SCREEN_STREAM_MENU,
+    SCREEN_STREAM_INPUT,
+    SCREEN_STREAM_STATUS,
+
+    SCREEN_SPEAKERS_MENU,
+    SCREEN_SELECT_SPEAKER,
+    SCREEN_GROUPS,
+    SCREEN_NOW_PLAYING,
+
+    SCREEN_SETTINGS_MENU,
+    SCREEN_NETWORK,
+    SCREEN_SYSTEM,
+    SCREEN_ABOUT
+};
+
+Screen currentScreen = SCREEN_HOME;
+
+
+// ============================================================
+// MENU STATE
+// ============================================================
+
+int homeSelection = 0;
+int streamSelection = 0;
+int speakerSelection = 0;
+int settingsSelection = 0;
+
+
+// ============================================================
+// ENCODER STATE
+// ============================================================
+
+int lastEncoderCLK = HIGH;
+
+bool lastButtonState = HIGH;
+
+unsigned long lastButtonChange = 0;
+unsigned long lastEncoderMove = 0;
+
+
+// ============================================================
+// TIMING
+// ============================================================
+
+unsigned long bootTime = 0;
+
+unsigned long lastDisplayUpdate = 0;
+unsigned long lastSerialUpdate = 0;
+
+const uint32_t DISPLAY_INTERVAL = 80;
+const uint32_t SERIAL_INTERVAL = 1000;
+
+
+// ============================================================
+// BUZZER
+// ============================================================
+
+void beep(
+    uint16_t frequency = 2200,
+    uint16_t duration = 30
+)
+{
+    tone(
+        BUZZER_PIN,
+        frequency,
+        duration
+    );
+}
+
+
+// ============================================================
+// OLED HELPERS
+// ============================================================
+
+void clearDisplay()
+{
+    display.clearDisplay();
+
+    display.setTextColor(SSD1306_WHITE);
+    display.setTextWrap(false);
+}
+
+
+void drawDivider()
+{
+    display.drawLine(
+        0,
+        14,
+        127,
+        14,
+        SSD1306_WHITE
+    );
+}
+
+
+void drawWiFiIcon(
+    int x,
+    int y
+)
+{
+    if (!wifiConnected)
+    {
+        display.drawLine(
+            x,
+            y,
+            x + 8,
+            y + 8,
+            SSD1306_WHITE
+        );
+
+        display.drawLine(
+            x + 8,
+            y,
+            x,
+            y + 8,
+            SSD1306_WHITE
+        );
+
+        return;
+    }
+
+    display.drawCircle(
+        x + 4,
+        y + 8,
+        1,
+        SSD1306_WHITE
+    );
+
+    display.drawCircle(
+        x + 4,
+        y + 8,
+        4,
+        SSD1306_WHITE
+    );
+
+    display.drawCircle(
+        x + 4,
+        y + 8,
+        7,
+        SSD1306_WHITE
+    );
+
+    // Hide lower halves to create Wi-Fi arcs.
+
+    display.fillRect(
+        x - 4,
+        y + 9,
+        17,
+        8,
+        SSD1306_BLACK
+    );
+
+    display.fillCircle(
+        x + 4,
+        y + 8,
+        1,
+        SSD1306_WHITE
+    );
+}
+
+
+void drawHeader(
+    const char *title
+)
+{
+    display.setTextSize(1);
+
+    display.setCursor(
+        2,
+        3
+    );
+
+    display.print(title);
+
+    drawWiFiIcon(
+        115,
+        1
+    );
+
+    drawDivider();
+}
+
+
+void drawSelectedRow(
+    int y,
+    const char *text,
+    bool selected
+)
+{
+    if (selected)
+    {
+        display.fillRoundRect(
+            2,
+            y - 1,
+            124,
+            13,
+            3,
+            SSD1306_WHITE
+        );
+
+        display.setTextColor(
+            SSD1306_BLACK
+        );
+    }
+    else
+    {
+        display.setTextColor(
+            SSD1306_WHITE
+        );
+    }
+
+    display.setTextSize(1);
+
+    display.setCursor(
+        7,
+        y + 2
+    );
+
+    display.print(text);
+
+    display.setTextColor(
+        SSD1306_WHITE
+    );
+}
+
+
+// ============================================================
+// AUDIO LEVEL
+// ============================================================
+
+uint32_t sampleMagnitude(
+    int32_t sample
+)
+{
+    int64_t value = sample;
+
+    if (value < 0)
+    {
+        value = -value;
+    }
+
+    if (value > 8388607)
+    {
+        value = 8388607;
+    }
+
+    return (uint32_t)value;
+}
+
+
+uint8_t magnitudeToMeter(
+    uint32_t magnitude
+)
+{
+    // PCM1808 24-bit signed range:
+    // 0 -> 8,388,607
+
+    if (magnitude < 32)
+    {
+        return 0;
+    }
+
+    // Simple nonlinear-ish display scaling.
+    // Makes lower-level audio easier to see.
+
+    uint32_t scaled =
+        magnitude >> 13;
+
+    if (scaled > 100)
+    {
+        scaled = 100;
+    }
+
+    return (uint8_t)scaled;
+}
+
+
+void drawMeter(
+    int x,
+    int y,
+    int width,
+    uint8_t percent
+)
+{
+    display.drawRect(
+        x,
+        y,
+        width,
+        7,
+        SSD1306_WHITE
+    );
+
+    int innerWidth =
+        map(
+            percent,
+            0,
+            100,
+            0,
+            width - 2
+        );
+
+    if (innerWidth > 0)
+    {
+        display.fillRect(
+            x + 1,
+            y + 1,
+            innerWidth,
+            5,
+            SSD1306_WHITE
+        );
+    }
+}
+
+
+// ============================================================
+// I2S
+// ============================================================
+
+bool startPCM1808()
+{
+    Serial.println();
+    Serial.println(
+        "Starting PCM1808..."
+    );
+
+    i2s_chan_config_t channelConfig =
+        I2S_CHANNEL_DEFAULT_CONFIG(
+            I2S_NUM_AUTO,
+            I2S_ROLE_MASTER
+        );
+
+    esp_err_t err =
+        i2s_new_channel(
+            &channelConfig,
+            nullptr,
+            &i2sRx
+        );
+
+    if (err != ESP_OK)
+    {
+        Serial.printf(
+            "i2s_new_channel failed: %s\n",
+            esp_err_to_name(err)
+        );
+
+        i2sErrors++;
+
+        return false;
+    }
+
+
+    // --------------------------------------------------------
+    // CLOCK
+    //
+    // 48 kHz
+    // 256fs MCLK
+    //
+    // MCLK = 48,000 * 256
+    //      = 12.288 MHz
+    // --------------------------------------------------------
+
+    i2s_std_clk_config_t clockConfig =
+        I2S_STD_CLK_DEFAULT_CONFIG(
+            SAMPLE_RATE
+        );
+
+    clockConfig.mclk_multiple =
+        I2S_MCLK_MULTIPLE_256;
+
+
+    // --------------------------------------------------------
+    // SLOT FORMAT
+    //
+    // PCM1808 FMT/FMY LOW:
+    // 24-bit I2S
+    //
+    // Use:
+    // 24 valid bits
+    // 32-bit physical slots
+    //
+    // BCLK:
+    // 48k * 32 * 2 = 3.072 MHz
+    // --------------------------------------------------------
+
+    i2s_std_slot_config_t slotConfig =
+        I2S_STD_PHILIPS_SLOT_DEFAULT_CONFIG(
+            I2S_DATA_BIT_WIDTH_24BIT,
+            I2S_SLOT_MODE_STEREO
+        );
+
+    slotConfig.slot_bit_width =
+        I2S_SLOT_BIT_WIDTH_32BIT;
+
+    slotConfig.slot_mask =
+        I2S_STD_SLOT_BOTH;
+
+
+    // --------------------------------------------------------
+    // GPIO
+    // --------------------------------------------------------
+
+    i2s_std_gpio_config_t gpioConfig = {};
+
+    gpioConfig.mclk =
+        ADC_SCK_PIN;
+
+    gpioConfig.bclk =
+        ADC_BCK_PIN;
+
+    gpioConfig.ws =
+        ADC_LRC_PIN;
+
+    gpioConfig.dout =
+        I2S_GPIO_UNUSED;
+
+    gpioConfig.din =
+        ADC_OUT_PIN;
+
+    gpioConfig.invert_flags.mclk_inv =
+        false;
+
+    gpioConfig.invert_flags.bclk_inv =
+        false;
+
+    gpioConfig.invert_flags.ws_inv =
+        false;
+
+
+    i2s_std_config_t config =
+    {
+        .clk_cfg = clockConfig,
+        .slot_cfg = slotConfig,
+        .gpio_cfg = gpioConfig
+    };
+
+
+    err =
+        i2s_channel_init_std_mode(
+            i2sRx,
+            &config
+        );
+
+    if (err != ESP_OK)
+    {
+        Serial.printf(
+            "i2s_channel_init_std_mode failed: %s\n",
+            esp_err_to_name(err)
+        );
+
+        i2sErrors++;
+
+        return false;
+    }
+
+
+    err =
+        i2s_channel_enable(
+            i2sRx
+        );
+
+    if (err != ESP_OK)
+    {
+        Serial.printf(
+            "i2s_channel_enable failed: %s\n",
+            esp_err_to_name(err)
+        );
+
+        i2sErrors++;
+
+        return false;
+    }
+
+
+    i2sRunning = true;
+
+    Serial.println(
+        "PCM1808 I2S RUNNING"
+    );
+
+    Serial.println(
+        "48 kHz / 24-bit / 32-bit slots"
+    );
+
+    Serial.println(
+        "MCLK 256fs / 12.288 MHz"
+    );
+
+    Serial.println();
+
+    return true;
+}
+
+
+// ============================================================
+// SIGN EXTEND 24-BIT VALUE
+// ============================================================
+
+int32_t signExtend24(
+    uint32_t value
+)
+{
+    value &= 0x00FFFFFF;
+
+    if (value & 0x00800000)
+    {
+        value |= 0xFF000000;
+    }
+
+    return (int32_t)value;
+}
+
+
+// ============================================================
+// AUDIO READ
+// ============================================================
+
+void readAudio()
+{
+    if (!i2sRunning)
+    {
+        return;
+    }
+
+    // Read a small block so the UI remains responsive.
+
+    uint32_t buffer[128];
+
+    size_t bytesRead = 0;
+
+    esp_err_t err =
+        i2s_channel_read(
+            i2sRx,
+            buffer,
+            sizeof(buffer),
+            &bytesRead,
+            0
+        );
+
+    if (err == ESP_ERR_TIMEOUT)
+    {
+        return;
+    }
+
+    if (err != ESP_OK)
+    {
+        i2sErrors++;
+        return;
+    }
+
+    if (bytesRead < 8)
+    {
+        return;
+    }
+
+    size_t wordCount =
+        bytesRead / sizeof(uint32_t);
+
+    if (wordCount < 2)
+    {
+        return;
+    }
+
+
+    uint32_t peakL = 0;
+    uint32_t peakR = 0;
+
+    bool blockHasData = false;
+
+
+    for (
+        size_t i = 0;
+        i + 1 < wordCount;
+        i += 2
+    )
+    {
+        uint32_t rawL =
+            buffer[i];
+
+        uint32_t rawR =
+            buffer[i + 1];
+
+
+        // ESP32 I2S receives the 24-bit sample
+        // in a 32-bit container.
+        //
+        // Normalize it to signed 24-bit.
+        //
+        // Depending on peripheral packing, the valid
+        // 24 bits are normally aligned toward the MSB.
+        //
+        // Shift right by 8 and sign-extend.
+
+        int32_t left =
+            signExtend24(
+                rawL >> 8
+            );
+
+        int32_t right =
+            signExtend24(
+                rawR >> 8
+            );
+
+
+        latestRawLeft =
+            rawL;
+
+        latestRawRight =
+            rawR;
+
+        latestLeft =
+            left;
+
+        latestRight =
+            right;
+
+
+        totalFrames++;
+
+
+        if (
+            rawL != 0 ||
+            rawR != 0
+        )
+        {
+            nonZeroFrames++;
+            blockHasData = true;
+        }
+
+
+        uint32_t magL =
+            sampleMagnitude(left);
+
+        uint32_t magR =
+            sampleMagnitude(right);
+
+
+        if (magL > peakL)
+        {
+            peakL = magL;
+        }
+
+        if (magR > peakR)
+        {
+            peakR = magR;
+        }
+    }
+
+
+    // Fast attack, slower decay.
+
+    if (peakL > leftLevel)
+    {
+        leftLevel = peakL;
+    }
+    else
+    {
+        leftLevel =
+            (leftLevel * 7) / 8;
+    }
+
+
+    if (peakR > rightLevel)
+    {
+        rightLevel = peakR;
+    }
+    else
+    {
+        rightLevel =
+            (rightLevel * 7) / 8;
+    }
+
+
+    if (blockHasData)
+    {
+        audioActive = true;
+
+        lastAudioTime =
+            millis();
+    }
+    else if (
+        millis() - lastAudioTime >
+        500
+    )
+    {
+        audioActive = false;
+    }
+}
+
+
+// ============================================================
+// WIFI
+// ============================================================
+
+void setupWiFi()
+{
+    WiFi.mode(
+        WIFI_STA
+    );
+
+    WiFi.setSleep(
+        false
+    );
+
+    WiFi.setAutoReconnect(
+        true
+    );
+
+    display.clearDisplay();
+
+    display.setTextColor(
+        SSD1306_WHITE
+    );
+
+    display.setTextSize(1);
+
+    // Keep the yellow top band clean.
+
+    display.setCursor(
+        2,
+        3
+    );
+
+    display.print(
+        "VYNL SETUP"
+    );
+
+    drawDivider();
+
+    display.setCursor(
+        4,
+        23
+    );
+
+    display.print(
+        "Connecting Wi-Fi..."
+    );
+
+    display.setCursor(
+        4,
+        39
+    );
+
+    display.print(
+        "AP: VYNL-Setup"
+    );
+
+    display.display();
+
+
+    bool connected =
+        wifiManager.autoConnect(
+            "VYNL-Setup"
+        );
+
+
+    if (connected)
+    {
+        wifiConnected = true;
+
+        Serial.println(
+            "Wi-Fi connected."
+        );
+
+        Serial.print(
+            "SSID: "
+        );
+
+        Serial.println(
+            WiFi.SSID()
+        );
+
+        Serial.print(
+            "IP: "
+        );
+
+        Serial.println(
+            WiFi.localIP()
+        );
+
+        beep(
+            2600,
+            50
+        );
+    }
+    else
+    {
+        wifiConnected = false;
+
+        Serial.println(
+            "Wi-Fi connection failed."
+        );
+    }
+}
+
+
+// ============================================================
+// HOME
+// ============================================================
+
+void drawHome()
+{
+    clearDisplay();
+
+    drawHeader(
+        "VYNL"
+    );
+
+    drawSelectedRow(
+        19,
+        "Stream",
+        homeSelection == 0
+    );
+
+    drawSelectedRow(
+        33,
+        "Speakers",
+        homeSelection == 1
+    );
+
+    drawSelectedRow(
+        47,
+        "Settings",
+        homeSelection == 2
+    );
+
+    display.display();
+}
+
+
+// ============================================================
+// STREAM MENU
+// ============================================================
+
+void drawStreamMenu()
+{
+    clearDisplay();
+
+    drawHeader(
+        "STREAM"
+    );
+
+    drawSelectedRow(
+        17,
+        "Start Stream",
+        streamSelection == 0
+    );
+
+    drawSelectedRow(
+        29,
+        "Input",
+        streamSelection == 1
+    );
+
+    drawSelectedRow(
+        41,
+        "Status",
+        streamSelection == 2
+    );
+
+    drawSelectedRow(
+        53,
+        "Back",
+        streamSelection == 3
+    );
+
+    display.display();
+}
+
+
+// ============================================================
+// INPUT SCREEN
+// ============================================================
+
+void drawInput()
+{
+    clearDisplay();
+
+    drawHeader(
+        "INPUT"
+    );
+
+
+    uint8_t meterL =
+        magnitudeToMeter(
+            leftLevel
+        );
+
+    uint8_t meterR =
+        magnitudeToMeter(
+            rightLevel
+        );
+
+
+    display.setTextSize(1);
+
+
+    display.setCursor(
+        3,
+        20
+    );
+
+    display.print(
+        "L"
+    );
+
+    drawMeter(
+        14,
+        19,
+        109,
+        meterL
+    );
+
+
+    display.setCursor(
+        3,
+        32
+    );
+
+    display.print(
+        "R"
+    );
+
+    drawMeter(
+        14,
+        31,
+        109,
+        meterR
+    );
+
+
+    display.setCursor(
+        3,
+        45
+    );
+
+    if (audioActive)
+    {
+        display.print(
+            "DATA: ACTIVE"
+        );
+    }
+    else
+    {
+        display.print(
+            "DATA: ZERO"
+        );
+    }
+
+
+    display.setCursor(
+        3,
+        55
+    );
+
+    display.print(
+        "Press = Back"
+    );
+
+
+    display.display();
+}
+
+
+// ============================================================
+// STREAM STATUS
+// ============================================================
+
+void drawStreamStatus()
+{
+    clearDisplay();
+
+    drawHeader(
+        "STATUS"
+    );
+
+    display.setTextSize(1);
+
+
+    display.setCursor(
+        3,
+        19
+    );
+
+    display.print(
+        "I2S: "
+    );
+
+    if (i2sRunning)
+    {
+        display.print(
+            "RUNNING"
+        );
+    }
+    else
+    {
+        display.print(
+            "ERROR"
+        );
+    }
+
+
+    display.setCursor(
+        3,
+        30
+    );
+
+    display.print(
+        "Frames:"
+    );
+
+    display.print(
+        (unsigned long)(
+            totalFrames % 10000000ULL
+        )
+    );
+
+
+    display.setCursor(
+        3,
+        41
+    );
+
+    display.print(
+        "Errors:"
+    );
+
+    display.print(
+        i2sErrors
+    );
+
+
+    display.setCursor(
+        3,
+        52
+    );
+
+    display.print(
+        "Data:"
+    );
+
+    display.print(
+        nonZeroFrames > 0
+            ? "ACTIVE"
+            : "ZERO"
+    );
+
+
+    display.display();
+}
+
+
+// ============================================================
+// SPEAKERS MENU
+// ============================================================
+
+void drawSpeakersMenu()
+{
+    clearDisplay();
+
+    drawHeader(
+        "SPEAKERS"
+    );
+
+    drawSelectedRow(
+        17,
+        "Select Speaker",
+        speakerSelection == 0
+    );
+
+    drawSelectedRow(
+        29,
+        "Groups",
+        speakerSelection == 1
+    );
+
+    drawSelectedRow(
+        41,
+        "Now Playing",
+        speakerSelection == 2
+    );
+
+    drawSelectedRow(
+        53,
+        "Back",
+        speakerSelection == 3
+    );
+
+    display.display();
+}
+
+
+// ============================================================
+// PLACEHOLDER SPEAKER SCREENS
+// ============================================================
+
+void drawPlaceholder(
+    const char *header,
+    const char *line1,
+    const char *line2
+)
+{
+    clearDisplay();
+
+    drawHeader(
+        header
+    );
+
+    display.setTextSize(1);
+
+    display.setCursor(
+        4,
+        23
+    );
+
+    display.print(
+        line1
+    );
+
+    display.setCursor(
+        4,
+        36
+    );
+
+    display.print(
+        line2
+    );
+
+    display.setCursor(
+        4,
+        53
+    );
+
+    display.print(
+        "Press = Back"
+    );
+
+    display.display();
+}
+
+
+// ============================================================
+// SETTINGS MENU
+// ============================================================
+
+void drawSettingsMenu()
+{
+    clearDisplay();
+
+    drawHeader(
+        "SETTINGS"
+    );
+
+    drawSelectedRow(
+        17,
+        "Network",
+        settingsSelection == 0
+    );
+
+    drawSelectedRow(
+        29,
+        "System",
+        settingsSelection == 1
+    );
+
+    drawSelectedRow(
+        41,
+        "About",
+        settingsSelection == 2
+    );
+
+    drawSelectedRow(
+        53,
+        "Back",
+        settingsSelection == 3
+    );
+
+    display.display();
+}
+
+
+// ============================================================
+// NETWORK
+// ============================================================
+
+void drawNetwork()
+{
+    clearDisplay();
+
+    drawHeader(
+        "NETWORK"
+    );
+
+    display.setTextSize(1);
+
+    display.setCursor(
+        3,
+        20
+    );
+
+    display.print(
+        "WiFi:"
+    );
+
+    display.print(
+        WiFi.status() == WL_CONNECTED
+            ? " CONNECTED"
+            : " OFFLINE"
+    );
+
+
+    display.setCursor(
+        3,
+        31
+    );
+
+    String ssid =
+        WiFi.SSID();
+
+    if (ssid.length() > 15)
+    {
+        ssid =
+            ssid.substring(
+                0,
+                15
+            );
+    }
+
+    display.print(
+        ssid
+    );
+
+
+    display.setCursor(
+        3,
+        42
+    );
+
+    if (
+        WiFi.status() ==
+        WL_CONNECTED
+    )
+    {
+        display.print(
+            WiFi.localIP()
+        );
+    }
+
+
+    display.setCursor(
+        3,
+        54
+    );
+
+    display.print(
+        "Press = Back"
+    );
+
+    display.display();
+}
+
+
+// ============================================================
+// SYSTEM
+// ============================================================
+
+void drawSystem()
+{
+    clearDisplay();
+
+    drawHeader(
+        "SYSTEM"
+    );
+
+    uint32_t uptime =
+        (millis() - bootTime) /
+        1000;
+
+
+    display.setTextSize(1);
+
+
+    display.setCursor(
+        3,
+        19
+    );
+
+    display.print(
+        "Up:"
+    );
+
+    display.print(
+        uptime
+    );
+
+    display.print(
+        "s"
+    );
+
+
+    display.setCursor(
+        3,
+        30
+    );
+
+    display.print(
+        "WiFi:"
+    );
+
+    display.print(
+        wifiConnected
+            ? " OK"
+            : " OFF"
+    );
+
+
+    display.setCursor(
+        3,
+        41
+    );
+
+    display.print(
+        "Heap:"
+    );
+
+    display.print(
+        ESP.getFreeHeap()
+    );
+
+
+    display.setCursor(
+        3,
+        52
+    );
+
+    display.print(
+        "ADC:"
+    );
+
+    display.print(
+        i2sRunning
+            ? " OK"
+            : " ERR"
+    );
+
+
+    display.display();
+}
+
+
+// ============================================================
+// ABOUT
+// ============================================================
+
+void drawAbout()
+{
+    clearDisplay();
+
+    drawHeader(
+        "ABOUT"
+    );
+
+    display.setTextSize(1);
+
+    display.setCursor(
+        3,
+        20
+    );
+
+    display.print(
+        "VYNL"
+    );
+
+    display.setCursor(
+        3,
+        31
+    );
+
+    display.print(
+        "Version "
+    );
+
+    display.print(
+        VYNL_VERSION
+    );
+
+    display.setCursor(
+        3,
+        42
+    );
+
+    display.print(
+        "XIAO ESP32-C6"
+    );
+
+    display.setCursor(
+        3,
+        54
+    );
+
+    display.print(
+        "PCM1808 24-bit"
+    );
+
+    display.display();
+}
+
+
+// ============================================================
+// DRAW CURRENT SCREEN
+// ============================================================
+
+void drawCurrentScreen()
+{
+    switch (currentScreen)
+    {
+        case SCREEN_HOME:
+
+            drawHome();
+            break;
+
+
+        case SCREEN_STREAM_MENU:
+
+            drawStreamMenu();
+            break;
+
+
+        case SCREEN_STREAM_INPUT:
+
+            drawInput();
+            break;
+
+
+        case SCREEN_STREAM_STATUS:
+
+            drawStreamStatus();
+            break;
+
+
+        case SCREEN_SPEAKERS_MENU:
+
+            drawSpeakersMenu();
+            break;
+
+
+        case SCREEN_SELECT_SPEAKER:
+
+            drawPlaceholder(
+                "SELECT",
+                "Home Assistant",
+                "integration next"
+            );
+
+            break;
+
+
+        case SCREEN_GROUPS:
+
+            drawPlaceholder(
+                "GROUPS",
+                "Speaker groups",
+                "coming next"
+            );
+
+            break;
+
+
+        case SCREEN_NOW_PLAYING:
+
+            drawPlaceholder(
+                "NOW PLAYING",
+                "No active stream",
+                "yet"
+            );
+
+            break;
+
+
+        case SCREEN_SETTINGS_MENU:
+
+            drawSettingsMenu();
+            break;
+
+
+        case SCREEN_NETWORK:
+
+            drawNetwork();
+            break;
+
+
+        case SCREEN_SYSTEM:
+
+            drawSystem();
+            break;
+
+
+        case SCREEN_ABOUT:
+
+            drawAbout();
+            break;
+    }
+}
+
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+
+void moveSelection(
+    int direction
+)
+{
+    beep(
+        1800,
+        12
+    );
+
+
+    switch (currentScreen)
+    {
+        case SCREEN_HOME:
+
+            homeSelection += direction;
+
+            if (homeSelection < 0)
+            {
+                homeSelection = 2;
+            }
+
+            if (homeSelection > 2)
+            {
+                homeSelection = 0;
+            }
+
+            break;
+
+
+        case SCREEN_STREAM_MENU:
+
+            streamSelection += direction;
+
+            if (streamSelection < 0)
+            {
+                streamSelection = 3;
+            }
+
+            if (streamSelection > 3)
+            {
+                streamSelection = 0;
+            }
+
+            break;
+
+
+        case SCREEN_SPEAKERS_MENU:
+
+            speakerSelection += direction;
+
+            if (speakerSelection < 0)
+            {
+                speakerSelection = 3;
+            }
+
+            if (speakerSelection > 3)
+            {
+                speakerSelection = 0;
+            }
+
+            break;
+
+
+        case SCREEN_SETTINGS_MENU:
+
+            settingsSelection += direction;
+
+            if (settingsSelection < 0)
+            {
+                settingsSelection = 3;
+            }
+
+            if (settingsSelection > 3)
+            {
+                settingsSelection = 0;
+            }
+
+            break;
+
+
+        default:
+            break;
+    }
+}
+
+
+// ============================================================
+// BUTTON
+// ============================================================
+
+void handleSelect()
+{
+    beep(
+        2400,
+        25
+    );
+
+
+    switch (currentScreen)
+    {
+        // ----------------------------------------------------
+        // HOME
+        // ----------------------------------------------------
+
+        case SCREEN_HOME:
+
+            if (homeSelection == 0)
+            {
+                currentScreen =
+                    SCREEN_STREAM_MENU;
+            }
+            else if (homeSelection == 1)
+            {
+                currentScreen =
+                    SCREEN_SPEAKERS_MENU;
+            }
+            else
+            {
+                currentScreen =
+                    SCREEN_SETTINGS_MENU;
+            }
+
+            break;
+
+
+        // ----------------------------------------------------
+        // STREAM
+        // ----------------------------------------------------
+
+        case SCREEN_STREAM_MENU:
+
+            if (streamSelection == 0)
+            {
+                // Streaming server will be added next.
+                currentScreen =
+                    SCREEN_STREAM_STATUS;
+            }
+            else if (streamSelection == 1)
+            {
+                currentScreen =
+                    SCREEN_STREAM_INPUT;
+            }
+            else if (streamSelection == 2)
+            {
+                currentScreen =
+                    SCREEN_STREAM_STATUS;
+            }
+            else
+            {
+                currentScreen =
+                    SCREEN_HOME;
+            }
+
+            break;
+
+
+        case SCREEN_STREAM_INPUT:
+
+            currentScreen =
+                SCREEN_STREAM_MENU;
+
+            break;
+
+
+        case SCREEN_STREAM_STATUS:
+
+            currentScreen =
+                SCREEN_STREAM_MENU;
+
+            break;
+
+
+        // ----------------------------------------------------
+        // SPEAKERS
+        // ----------------------------------------------------
+
+        case SCREEN_SPEAKERS_MENU:
+
+            if (speakerSelection == 0)
+            {
+                currentScreen =
+                    SCREEN_SELECT_SPEAKER;
+            }
+            else if (speakerSelection == 1)
+            {
+                currentScreen =
+                    SCREEN_GROUPS;
+            }
+            else if (speakerSelection == 2)
+            {
+                currentScreen =
+                    SCREEN_NOW_PLAYING;
+            }
+            else
+            {
+                currentScreen =
+                    SCREEN_HOME;
+            }
+
+            break;
+
+
+        case SCREEN_SELECT_SPEAKER:
+
+        case SCREEN_GROUPS:
+
+        case SCREEN_NOW_PLAYING:
+
+            currentScreen =
+                SCREEN_SPEAKERS_MENU;
+
+            break;
+
+
+        // ----------------------------------------------------
+        // SETTINGS
+        // ----------------------------------------------------
+
+        case SCREEN_SETTINGS_MENU:
+
+            if (settingsSelection == 0)
+            {
+                currentScreen =
+                    SCREEN_NETWORK;
+            }
+            else if (settingsSelection == 1)
+            {
+                currentScreen =
+                    SCREEN_SYSTEM;
+            }
+            else if (settingsSelection == 2)
+            {
+                currentScreen =
+                    SCREEN_ABOUT;
+            }
+            else
+            {
+                currentScreen =
+                    SCREEN_HOME;
+            }
+
+            break;
+
+
+        case SCREEN_NETWORK:
+
+        case SCREEN_SYSTEM:
+
+        case SCREEN_ABOUT:
+
+            currentScreen =
+                SCREEN_SETTINGS_MENU;
+
+            break;
+    }
+
+
+    drawCurrentScreen();
+}
+
+
+// ============================================================
+// ENCODER
+// ============================================================
+
+void updateEncoder()
+{
+    int clk =
+        digitalRead(
+            ENC_CLK_PIN
+        );
+
+
+    if (
+        clk != lastEncoderCLK &&
+        clk == LOW
+    )
+    {
+        if (
+            millis() - lastEncoderMove >
+            4
+        )
+        {
+            int dt =
+                digitalRead(
+                    ENC_DT_PIN
+                );
+
+            if (dt != clk)
+            {
+                moveSelection(
+                    +1
+                );
+            }
+            else
+            {
+                moveSelection(
+                    -1
+                );
+            }
+
+            lastEncoderMove =
+                millis();
+
+            drawCurrentScreen();
+        }
+    }
+
+
+    lastEncoderCLK =
+        clk;
+
+
+    // --------------------------------------------------------
+    // BUTTON
+    // --------------------------------------------------------
+
+    bool button =
+        digitalRead(
+            ENC_SW_PIN
+        );
+
+
+    if (
+        button != lastButtonState &&
+        millis() - lastButtonChange >
+        25
+    )
+    {
+        lastButtonChange =
+            millis();
+
+        lastButtonState =
+            button;
+
+
+        if (button == LOW)
+        {
+            handleSelect();
+        }
+    }
+}
+
+
+// ============================================================
+// SERIAL DIAGNOSTICS
+// ============================================================
+
+void printAudioDiagnostics()
+{
+    Serial.println(
+        "========================================"
+    );
+
+    Serial.println(
+        "VYNL PCM1808"
+    );
+
+    Serial.println(
+        "----------------------------------------"
+    );
+
+
+    Serial.printf(
+        "Frames     : %llu\n",
+        totalFrames
+    );
+
+
+    Serial.printf(
+        "Non-zero   : %llu\n",
+        nonZeroFrames
+    );
+
+
+    Serial.printf(
+        "Errors     : %lu\n",
+        (unsigned long)i2sErrors
+    );
+
+
+    Serial.printf(
+        "RAW LEFT   : 0x%08lX\n",
+        (unsigned long)latestRawLeft
+    );
+
+
+    Serial.printf(
+        "RAW RIGHT  : 0x%08lX\n",
+        (unsigned long)latestRawRight
+    );
+
+
+    Serial.printf(
+        "LEFT PCM   : %ld\n",
+        (long)latestLeft
+    );
+
+
+    Serial.printf(
+        "RIGHT PCM  : %ld\n",
+        (long)latestRight
+    );
+
+
+    Serial.printf(
+        "L PEAK     : %lu\n",
+        (unsigned long)leftLevel
+    );
+
+
+    Serial.printf(
+        "R PEAK     : %lu\n",
+        (unsigned long)rightLevel
+    );
+
+
+    Serial.print(
+        "DATA       : "
+    );
+
+    Serial.println(
+        audioActive
+            ? "ACTIVE"
+            : "ZERO"
+    );
+
+
+    Serial.println(
+        "========================================"
+    );
+
+    Serial.println();
+}
+
+
+// ============================================================
+// SETUP
+// ============================================================
+
+void setup()
+{
+    Serial.begin(
+        115200
+    );
+
+    delay(
+        1200
+    );
+
+
+    Serial.println();
+    Serial.println(
+        "========================================"
+    );
+
+    Serial.println(
+        " VYNL"
+    );
+
+    Serial.print(
+        " Version "
+    );
+
+    Serial.println(
+        VYNL_VERSION
+    );
+
+    Serial.println(
+        " XIAO ESP32-C6"
+    );
+
+    Serial.println(
+        " PCM1808"
+    );
+
+    Serial.println(
+        "========================================"
+    );
+
+
+    bootTime =
+        millis();
+
+
+    // --------------------------------------------------------
+    // PINS
+    // --------------------------------------------------------
+
+    pinMode(
+        ENC_CLK_PIN,
+        INPUT_PULLUP
+    );
+
+    pinMode(
+        ENC_DT_PIN,
+        INPUT_PULLUP
+    );
+
+    pinMode(
+        ENC_SW_PIN,
+        INPUT_PULLUP
+    );
+
+    pinMode(
+        BUZZER_PIN,
+        OUTPUT
+    );
+
+
+    lastEncoderCLK =
+        digitalRead(
+            ENC_CLK_PIN
+        );
+
+
+    // --------------------------------------------------------
+    // OLED
+    // --------------------------------------------------------
+
+    Wire.begin(
+        OLED_SDA_PIN,
+        OLED_SCL_PIN
+    );
+
+
+    if (
+        !display.begin(
+            SSD1306_SWITCHCAPVCC,
+            OLED_ADDRESS
+        )
+    )
+    {
+        Serial.println(
+            "OLED initialization failed."
+        );
+    }
+    else
+    {
+        display.clearDisplay();
+
+        display.setTextColor(
+            SSD1306_WHITE
+        );
+
+        display.setTextSize(1);
+
+
+        // Yellow band
+
+        display.setCursor(
+            2,
+            3
+        );
+
+        display.print(
+            "VYNL"
+        );
+
+        drawDivider();
+
+
+        // Blue region
+
+        display.setCursor(
+            4,
+            24
+        );
+
+        display.print(
+            "Starting..."
+        );
+
+
+        display.setCursor(
+            4,
+            39
+        );
+
+        display.print(
+            "PCM1808"
+        );
+
+
+        display.display();
+    }
+
+
+    beep(
+        2100,
+        60
+    );
+
+
+    // --------------------------------------------------------
+    // START ADC
+    // --------------------------------------------------------
+
+    if (!startPCM1808())
+    {
+        Serial.println(
+            "WARNING: PCM1808 I2S FAILED"
+        );
+    }
+
+
+    // --------------------------------------------------------
+    // WIFI
+    // --------------------------------------------------------
+
+    setupWiFi();
+
+
+    // --------------------------------------------------------
+    // READY
+    // --------------------------------------------------------
+
+    drawCurrentScreen();
+
+
+    Serial.println();
+    Serial.println(
+        "VYNL READY"
+    );
+
+    Serial.print(
+        "IP: "
+    );
+
+    Serial.println(
+        WiFi.localIP()
+    );
+
+    Serial.println();
+}
+
+
+// ============================================================
+// LOOP
+// ============================================================
+
+void loop()
+{
+    // Audio gets priority.
+
+    for (
+        int i = 0;
+        i < 4;
+        i++
+    )
+    {
+        readAudio();
+    }
+
+
+    updateEncoder();
+
+
+    // --------------------------------------------------------
+    // WIFI STATUS
+    // --------------------------------------------------------
+
+    wifiConnected =
+        WiFi.status() ==
+        WL_CONNECTED;
+
+
+    // --------------------------------------------------------
+    // DISPLAY
+    // --------------------------------------------------------
+
+    if (
+        millis() - lastDisplayUpdate >=
+        DISPLAY_INTERVAL
+    )
+    {
+        lastDisplayUpdate =
+            millis();
+
+        // Dynamic screens need constant refresh.
+
+        if (
+            currentScreen ==
+                SCREEN_STREAM_INPUT ||
+
+            currentScreen ==
+                SCREEN_STREAM_STATUS ||
+
+            currentScreen ==
+                SCREEN_NETWORK ||
+
+            currentScreen ==
+                SCREEN_SYSTEM
+        )
+        {
+            drawCurrentScreen();
+        }
+    }
+
+
+    // --------------------------------------------------------
+    // SERIAL DIAGNOSTICS
+    // --------------------------------------------------------
+
+    if (
+        millis() - lastSerialUpdate >=
+        SERIAL_INTERVAL
+    )
+    {
+        lastSerialUpdate =
+            millis();
+
+        printAudioDiagnostics();
+    }
+
+
+    delay(1);
+}

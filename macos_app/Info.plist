@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleDisplayName</key>
+    <string>VYNL</string>
+    <key>CFBundleExecutable</key>
+    <string>VYNL</string>
+    <key>CFBundleIconFile</key>
+    <string>VYNL.icns</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.vynl.receiver</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>VYNL</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>0.14.0</string>
+    <key>CFBundleVersion</key>
+    <string>0.14.0</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.music</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>13.0</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSRequiresAquaSystemAppearance</key>
+    <false/>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>VYNL finds and receives audio from your VYNL turntable on the local network, and can send audio to Google Cast speakers.</string>
+    <key>NSBonjourServices</key>
+    <array>
+        <string>_googlecast._tcp</string>
+        <string>_http._tcp</string>
+    </array>
+</dict>
+</plist>

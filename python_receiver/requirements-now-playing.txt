@@ -1,0 +1,8 @@
+-r requirements.txt
+Pillow>=11,<13
+shazamio>=0.8,<0.9
+certifi>=2025.8
+pychromecast>=14,<15
+lameenc>=1.7,<2
+audioop-lts>=0.2,<0.3; python_version >= "3.13"
+pyobjc-framework-Cocoa==12.2.2; sys_platform == "darwin"

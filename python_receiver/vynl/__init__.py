@@ -1,0 +1,1 @@
+"""VYNL desktop receiver package."""

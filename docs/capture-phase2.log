@@ -1,0 +1,19 @@
+*wm:AutoConnect: SUCCESS 
+*wm:STA IP Address: 192.0.2.249
+Wi-Fi connected.
+SSID: <redacted>
+IP: 192.0.2.249
+
+VYNL READY
+IP: 192.0.2.249
+
+AUDIO fps=48019.5 frames=120720 peak=41246/41412 rms=16033/16069 q=0/12 drop=491 ovf=3 err=0 raw=003bf5/003d2c pcm=15349/15660
+AUDIO fps=47998.0 frames=168720 peak=36085/36306 rms=18168/18203 q=0/12 drop=491 ovf=3 err=0 raw=ffc07f/ffbedb pcm=-16257/-16677
+AUDIO fps=48001.2 frames=216720 peak=40863/40038 rms=17187/17255 q=0/12 drop=491 ovf=3 err=0 raw=00643a/006251 pcm=25658/25169
+AUDIO fps=47999.9 frames=264720 peak=39681/39661 rms=17093/17133 q=0/12 drop=491 ovf=3 err=0 raw=ff9799/ff9028 pcm=-26727/-28632
+AUDIO fps=47999.9 frames=312720 peak=41226/41365 rms=15702/15738 q=0/12 drop=491 ovf=3 err=0 raw=0063df/0061a6 pcm=25567/24998
+AUDIO fps=48000.5 frames=360720 peak=43104/43205 rms=18926/18975 q=0/12 drop=491 ovf=3 err=0 raw=ffdb15/ffd9f5 pcm=-9451/-9739
+AUDIO fps=47999.9 frames=408960 peak=40781/40271 rms=17687/17703 q=0/12 drop=491 ovf=3 err=0 raw=0047e8/004897 pcm=18408/18583
+AUDIO fps=48000.3 frames=456960 peak=44611/44775 rms=17564/17608 q=0/12 drop=491 ovf=3 err=0 raw=ffc634/ffc5cf pcm=-14796/-14897
+AUDIO fps=48000.0 frames=504960 peak=40797/40827 rms=18776/18813 q=0/12 drop=491 ovf=3 err=0 raw=fff82e/fffa9d pcm=-2002/-1379
+AUDIO fps=47999.5 frames=552960 peak=41947/41557 rms=16217/16245 q=0/12 drop=491 ovf=3 err=0 raw=0003cf/0004c6 pcm=975/1222
